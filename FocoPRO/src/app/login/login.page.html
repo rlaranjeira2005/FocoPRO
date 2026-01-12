@@ -1,0 +1,62 @@
+<ion-content class="login-content">
+  <div class="header-section">
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <ion-segment [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="login">
+        <ion-label>Log In</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="signup">
+        <ion-label>Sign Up</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div class="form-content">
+      <div class="input-wrapper">
+        <label class="input-label">Nome de utilizador</label>
+        <input 
+          type="text" 
+          [(ngModel)]="nome" 
+          placeholder="Nome de utilizador"
+          class="custom-input">
+      </div>
+
+      <div class="input-wrapper password-wrapper">
+        <label class="input-label">Palavra-passe</label>
+        <input 
+          [type]="mostrarSenha ? 'text' : 'password'" 
+          [(ngModel)]="senha" 
+          placeholder="Palavra-passe"
+          class="custom-input">
+        <ion-icon 
+          [name]="mostrarSenha ? 'eye-off-outline' : 'eye-outline'" 
+          class="eye-icon"
+          (click)="toggleMostrarSenha()">
+        </ion-icon>
+      </div>
+
+      <div class="input-wrapper password-wrapper" *ngIf="segment === 'signup'">
+        <label class="input-label">Confirmar palavra-passe</label>
+        <input 
+          [type]="mostrarConfirmarSenha ? 'text' : 'password'" 
+          [(ngModel)]="confirmarSenha" 
+          placeholder="Confirmar palavra-passe"
+          class="custom-input">
+        <ion-icon 
+          [name]="mostrarConfirmarSenha ? 'eye-off-outline' : 'eye-outline'" 
+          class="eye-icon"
+          (click)="toggleMostrarConfirmarSenha()">
+        </ion-icon>
+      </div>
+
+      <ion-button expand="block" class="submit-button" (click)="segment === 'login' ? fazerLogin() : fazerSignUp()">
+        {{ segment === 'login' ? 'Log In' : 'Sign Up' }}
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

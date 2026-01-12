@@ -1,0 +1,96 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+ion-input input,
+ion-input .native-input {
+  outline: none !important;
+}
+
+ion-input input:focus,
+ion-input .native-input:focus {
+  outline: none !important;
+}
+
+.custom-toast {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  font-weight: 500;
+}
+
+.custom-alert {
+  --border-radius: 20px;
+  --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.custom-alert .alert-head {
+  padding: 24px 24px 16px 24px;
+}
+
+.custom-alert .alert-message {
+  padding: 0 24px 24px 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.custom-alert .alert-button-group {
+  padding: 0 16px 16px 16px;
+  gap: 12px;
+}
+
+.custom-alert .alert-button {
+  --border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.custom-alert .alert-button-cancel {
+  --background: #f5f5f5;
+  --color: #666;
+}
+
+.custom-alert .alert-button-destructive {
+  --background: #eb445a;
+  --color: white;
+}
+
+.custom-action-sheet {
+  --border-radius: 20px 20px 0 0;
+}
+
+.custom-action-sheet .action-sheet-container {
+  padding: 8px;
+}
+
+.custom-action-sheet .action-sheet-button {
+  --border-radius: 12px;
+  margin: 4px 0;
+  min-height: 52px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.custom-action-sheet .action-sheet-button-cancel {
+  --background: #f5f5f5;
+  --color: #666;
+  margin-top: 8px;
+}
+
+.custom-action-sheet .action-sheet-button-destructive {
+  --color: #eb445a !important;
+  font-weight: 600;
+}
+
+.custom-action-sheet .action-sheet-button-destructive .button-inner,
+.custom-action-sheet .action-sheet-button-destructive ion-icon,
+.custom-action-sheet .action-sheet-button-destructive .action-sheet-button-inner {
+  color: #eb445a !important;
+}

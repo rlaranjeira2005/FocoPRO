@@ -1,0 +1,79 @@
+<ion-content class="create-content">
+  <div class="header-section">
+    <ion-icon name="arrow-back" class="back-icon" (click)="voltar()"></ion-icon>
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+    <div class="profile-container" (click)="abrirMenuPerfil()">
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Perfil" class="profile-photo" />
+      <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">{{ editando ? 'EDITAR ATIVIDADE' : 'CRIAR ATIVIDADE' }}</h2>
+
+    <div class="form-container">
+      <div class="input-wrapper">
+        <label class="input-label">Tipo de Desporto</label>
+        <ion-item lines="full" class="form-item">
+          <ion-select [(ngModel)]="atividade.tipoDesporto" placeholder="Selecione o tipo" interface="popover">
+            <ion-select-option *ngFor="let tipo of tiposDesporto" [value]="tipo">{{ tipo }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Data da Atividade</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="date" [(ngModel)]="atividade.data" [value]="atividade.data"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="duracao-container">
+        <div class="input-wrapper duracao-item">
+          <label class="input-label">Horas</label>
+          <ion-item lines="full" class="form-item">
+            <ion-input type="number" [(ngModel)]="horas" placeholder="0" min="0" max="23"></ion-input>
+          </ion-item>
+        </div>
+        <div class="input-wrapper duracao-item">
+          <label class="input-label">Minutos</label>
+          <ion-item lines="full" class="form-item">
+            <ion-input type="number" [(ngModel)]="minutos" placeholder="30" min="0" max="59"></ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Local</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="text" [(ngModel)]="atividade.local" placeholder="Local da atividade"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Intensidade</label>
+        <ion-item lines="full" class="form-item">
+          <ion-select [(ngModel)]="atividade.intensidade" placeholder="Selecione a intensidade" interface="popover">
+            <ion-select-option value="baixa">Baixa</ion-select-option>
+            <ion-select-option value="moderada">Moderada</ion-select-option>
+            <ion-select-option value="alta">Alta</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Observações</label>
+        <ion-item lines="full" class="form-item">
+          <ion-textarea [(ngModel)]="atividade.observacoes" placeholder="Observações ou notas" rows="3"></ion-textarea>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" class="submit-button" (click)="salvar()">
+        Confirmar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

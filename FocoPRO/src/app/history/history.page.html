@@ -1,0 +1,77 @@
+<ion-content class="history-content">
+  <div class="header-section">
+    <ion-icon name="arrow-back" class="back-icon" (click)="voltar()"></ion-icon>
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+    <div class="profile-container" (click)="abrirMenuPerfil()">
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Perfil" class="profile-photo" />
+      <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="title-section">
+      <h1 class="page-title">{{ tipoFiltro || 'Todas as Atividades' }}</h1>
+      <ion-button *ngIf="tipoFiltro" fill="clear" size="small" (click)="criarAtividade()" class="create-btn">
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="filters-bar">
+      <ion-item lines="none" class="filter-item">
+        <ion-select [(ngModel)]="ordemPor" (ionChange)="filtrarEOrdenar()" placeholder="Ordenar por" interface="popover">
+          <ion-select-option value="data">Data</ion-select-option>
+          <ion-select-option value="intensidade">Intensidade</ion-select-option>
+          <ion-select-option value="duracao">Duração</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-button fill="clear" class="sort-btn" (click)="ordemCrescente = !ordemCrescente; filtrarEOrdenar()">
+        <ion-icon [name]="ordemCrescente ? 'arrow-up' : 'arrow-down'"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="favorite-btn" [class.active]="apenasFavoritas" (click)="toggleFavoritas()">
+        <ion-icon [name]="apenasFavoritas ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="activities-list">
+      <div class="activity-item" *ngFor="let atividade of atividadesFiltradas; let i = index">
+        <div class="activity-header">
+          <span class="activity-name">{{ atividade.tipoDesporto }} {{ obterNumeroAtividade(atividade, i) }}</span>
+          <div class="activity-actions">
+            <ion-icon 
+              [name]="atividade.favorita ? 'heart' : 'heart-outline'" 
+              class="action-icon favorite"
+              (click)="toggleFavorita(atividade)"></ion-icon>
+            <ion-icon name="create-outline" class="action-icon edit" (click)="editarAtividade(atividade)"></ion-icon>
+            <ion-icon name="trash-outline" class="action-icon delete" (click)="eliminarAtividade(atividade)"></ion-icon>
+          </div>
+        </div>
+        <div class="activity-details">
+          <p><strong>Data:</strong> {{ atividade.data | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Duração:</strong> {{ formatarDuracao(atividade.duracao) }}</p>
+          <p><strong>Local:</strong> {{ atividade.local }}</p>
+          <p><strong>Intensidade:</strong> {{ atividade.intensidade }}</p>
+          <p *ngIf="atividade.observacoes"><strong>Observações:</strong> {{ atividade.observacoes }}</p>
+        </div>
+        <div class="activity-divider"></div>
+      </div>
+
+      <div class="empty-state" *ngIf="atividadesFiltradas.length === 0">
+        <ion-icon name="fitness-outline" class="empty-icon"></ion-icon>
+        <p *ngIf="tipoFiltro && !temAtividadesDoTipo(tipoFiltro)">
+          Ainda não tem nenhuma atividade de {{ tipoFiltro.toLowerCase() }}
+        </p>
+        <p *ngIf="tipoFiltro && !temAtividadesDoTipo(tipoFiltro)" class="empty-question">
+          Quer criar uma?
+        </p>
+        <p *ngIf="!tipoFiltro || temAtividadesDoTipo(tipoFiltro)">
+          Nenhuma atividade encontrada
+        </p>
+        <ion-button fill="solid" (click)="criarAtividade()" *ngIf="tipoFiltro && !temAtividadesDoTipo(tipoFiltro)" class="create-activity-btn">
+          Criar atividade de {{ tipoFiltro.toLowerCase() }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

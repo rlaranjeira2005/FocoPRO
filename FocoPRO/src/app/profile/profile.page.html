@@ -1,0 +1,73 @@
+<ion-content class="profile-content">
+  <div class="header-section">
+    <ion-icon name="arrow-back" class="back-icon" (click)="voltar()"></ion-icon>
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+    <div class="profile-container" (click)="abrirMenuPerfil()">
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Perfil" class="profile-photo" />
+      <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="photo-section">
+      <div class="photo-container">
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto de perfil" class="profile-photo-large" />
+        <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-photo-icon"></ion-icon>
+        <label class="photo-upload-btn">
+          <ion-icon name="camera-outline"></ion-icon>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" style="display: none;" />
+        </label>
+        <button *ngIf="fotoPerfil" class="photo-remove-btn" (click)="removerFoto()">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <h2 class="section-title">Informações Pessoais</h2>
+
+      <div class="input-wrapper">
+        <label class="input-label">Nome</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="text" [(ngModel)]="nome" placeholder="Nome de utilizador"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" class="submit-button" (click)="salvarPerfil()">
+        Guardar Alterações
+      </ion-button>
+    </div>
+
+    <div class="form-container password-section">
+      <h3 class="subsection-title">Alterar Palavra-passe</h3>
+
+      <div class="input-wrapper">
+        <label class="input-label">Palavra-passe Atual</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="password" [(ngModel)]="senhaAtual" placeholder="Palavra-passe atual"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Nova Palavra-passe</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="password" [(ngModel)]="novaSenha" placeholder="Nova palavra-passe"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Confirmar Nova Palavra-passe</label>
+        <ion-item lines="full" class="form-item">
+          <ion-input type="password" [(ngModel)]="confirmarSenha" placeholder="Confirmar palavra-passe"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" class="submit-button" (click)="alterarSenha()">
+        Alterar Palavra-passe
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

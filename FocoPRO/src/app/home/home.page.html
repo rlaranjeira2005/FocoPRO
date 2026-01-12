@@ -1,0 +1,31 @@
+<ion-content class="home-content">
+  <div class="header-section">
+      <ion-icon name="home" class="header-icon"></ion-icon>
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+    <div class="profile-container" (click)="abrirMenuPerfil()">
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Perfil" class="profile-photo" />
+      <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="title-container">
+      <h2 class="section-title">ATIVIDADES</h2>
+    </div>
+    
+    <div class="activities-grid">
+      <div class="activity-card" *ngFor="let tipo of tiposDesporto" (click)="navegarParaTipo(tipo.nome)">
+        <ion-icon [name]="tipo.icon" class="activity-icon"></ion-icon>
+        <span class="activity-name">{{ tipo.nome }}</span>
+      </div>
+    </div>
+
+    <ion-button expand="block" class="create-button" (click)="navegarParaCriar()">
+      <ion-icon name="add" slot="start"></ion-icon>
+      Criar Atividade
+    </ion-button>
+  </div>
+</ion-content>

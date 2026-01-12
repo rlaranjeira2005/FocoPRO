@@ -1,0 +1,7 @@
+{
+  "name": "FocoPRO",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

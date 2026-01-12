@@ -1,0 +1,60 @@
+<ion-content class="statistics-content">
+  <div class="header-section">
+    <ion-icon name="arrow-back" class="back-icon" (click)="voltar()"></ion-icon>
+    <div class="logo-container">
+      <h1 class="logo-text">FocoPRO</h1>
+      <ion-icon name="pulse" class="logo-icon"></ion-icon>
+    </div>
+    <div class="profile-container" (click)="abrirMenuPerfil()">
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Perfil" class="profile-photo" />
+      <ion-icon *ngIf="!fotoPerfil" name="person-circle-outline" class="profile-icon"></ion-icon>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">Estatísticas</h2>
+
+    <div class="filters-container">
+      <ion-item lines="none" class="filter-item">
+        <ion-select [(ngModel)]="mesSelecionado" (ionChange)="onMesChange()" placeholder="Mês" interface="popover">
+          <ion-select-option *ngFor="let mes of meses" [value]="mes">{{ mes }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="filter-item">
+        <ion-select [(ngModel)]="anoSelecionado" (ionChange)="onAnoChange()" placeholder="Ano" interface="popover">
+          <ion-select-option *ngFor="let ano of anos" [value]="ano">{{ ano }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="filter-item">
+        <ion-select [(ngModel)]="tipoFiltro" (ionChange)="onTipoChange()" placeholder="Tipo" interface="popover">
+          <ion-select-option value="todos">Todos</ion-select-option>
+          <ion-select-option *ngFor="let tipo of tiposDesporto" [value]="tipo">{{ tipo }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="stats-container">
+      <ion-item lines="full" class="stat-item">
+        <ion-label position="stacked">Total de atividades por mês</ion-label>
+        <div class="stat-value">{{ totalAtividades }}</div>
+      </ion-item>
+
+      <ion-item lines="full" class="stat-item">
+        <ion-label position="stacked">Tempo total</ion-label>
+        <div class="stat-value">{{ formatarTempo(minutosTotais) }}</div>
+      </ion-item>
+
+      <ion-item lines="full" class="stat-item">
+        <ion-label position="stacked">Desporto mais praticado</ion-label>
+        <div class="stat-value">{{ desportoMaisPraticado }}</div>
+      </ion-item>
+
+      <ion-item lines="full" class="stat-item">
+        <ion-label position="stacked">Local mais frequentado</ion-label>
+        <div class="stat-value">{{ localMaisFrequentado }}</div>
+      </ion-item>
+    </div>
+  </div>
+</ion-content>
